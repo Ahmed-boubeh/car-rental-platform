@@ -1,0 +1,41 @@
+# MODELE INACTIF — ne pas copier tel quel dans .github/workflows.
+# Prérequis #19/#22 : scripts package.json, lockfile, règles Semgrep,
+# installation vérifiée des CLI avec versions et checksums verrouillés.
+# Remplacer les références d'actions par SHA complets avant activation.
+name: Free PR checks
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  quality-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # Installer Node/pnpm et CLI verrouillés via #22 avant les étapes suivantes.
+      - run: pnpm install --frozen-lockfile
+      - name: ESLint annotations
+        shell: bash
+        run: |
+          set -o pipefail
+          pnpm exec eslint . --max-warnings 0 -f checkstyle | reviewdog -f=checkstyle -name=eslint -reporter=github-annotations -filter-mode=nofilter -fail-level=any
+      - name: Format
+        if: ${{ !cancelled() }}
+        run: pnpm exec prettier --check .
+      - name: Dependencies
+        if: ${{ !cancelled() }}
+        run: pnpm audit --audit-level high
+      - name: SAST
+        if: ${{ !cancelled() }}
+        run: semgrep scan --config .semgrep.yml --error --strict --metrics=off .
+      - name: Secrets
+        if: ${{ !cancelled() }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: gitleaks git --redact --log-opts="$BASE_SHA..$HEAD_SHA" .
