@@ -31,7 +31,7 @@ Le propriétaire a tous les droits sur son activité. Le gérant pilote son agen
 
 ## Validation avec l’équipe de l’agence
 
-Faire essayer la même réservation fictive, du choix d’un véhicule au retour et au règlement, sur **téléphone et ordinateur, en arabe et en français**. Inclure des personnes peu à l’aise avec la lecture ou les outils numériques. Observer si elles peuvent retrouver le véhicule, confirmer la réservation, enregistrer le départ et le retour et identifier le solde sans aide. Rejouer un conflit de disponibilité et un changement de langue en cours de saisie. Corriger les blocages avant de valider les parcours.
+Faire essayer la même réservation fictive, du choix d’un véhicule au retour et au règlement, sur **téléphone et ordinateur, en arabe et en français**. Inclure des personnes peu à l’aise avec la lecture ou les outils numériques. Observer si elles peuvent retrouver le véhicule, confirmer la réservation, enregistrer le départ et le retour et distinguer le solde de la caution sans aide. Rejouer un conflit de disponibilité et un changement de langue en cours de saisie. Corriger les blocages avant de valider les parcours.
 
 ## Après le MVP
 
@@ -40,8 +40,10 @@ Faire essayer la même réservation fictive, du choix d’un véhicule au retour
 - Rôle de comptable et exports propres à ce rôle.
 - Planification avancée de la maintenance par échéance ou kilométrage et tableaux de bord détaillés.
 
-## Décisions à valider
+## Règles validées pour le lancement
 
-- Confirmer le niveau de langue et les termes arabes compris au comptoir. La langue des contrats et leur mode de signature restent à définir séparément.
-- Fixer les conditions de confirmation, les délais entre deux locations et les règles de facturation des retards, dommages, kilomètres et carburant.
-- Préciser les remises, annulations, remboursements et retenues sur caution que le propriétaire peut déléguer.
+- **Libellés.** Employer un français simple et un arabe écrit avec des mots courants au Maroc. Faire relire les deux versions par l’équipe de l’agence.
+- **Contrat.** Générer un PDF imprimable à partir du modèle de l’agence et prévoir une signature papier au départ. Faire confirmer le modèle et la langue du contrat avant la mise en service.
+- **Disponibilité.** Une demande en cours reste visible dans le dossier. Seule une réservation confirmée bloque le créneau. Vérifier à nouveau la disponibilité à chaque prolongation. Le gérant fixe le temps de préparation entre deux locations.
+- **Frais au retour.** Présenter au client les conditions de retard, de carburant, de kilométrage et de dommages avant le départ. Au retour, l’agent relève les écarts, puis le gérant valide tout frais saisi manuellement avec son motif.
+- **Délégation.** L’agent peut confirmer une réservation, corriger une erreur de saisie avant signature et enregistrer les paiements. Le gérant peut tenir le comptoir et valider les remises et annulations courantes. Le propriétaire conserve la validation des remboursements et retenues sur caution, avec un motif enregistré.
