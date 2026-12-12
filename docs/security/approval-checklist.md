@@ -1,29 +1,13 @@
-# Ticket #28 — Gate de validation avant activation
+# #28 — Validation gratuite
 
-Le dépôt **est public** au jour de l'étude. La sécurité financière et les données clients de location exigent de minimiser l'exposition. Ne jamais ajouter de secrets ou de dossiers réels dans les PR.
-
-## Accord produit / propriétaire
-- [ ] Confirmer le dépôt public ou décider de le rendre privé (réexaminer le coût de CodeQL/Dependency Review).
-- [ ] Confirmer le budget et l'éligibilité Copilot Code Review; `oui / non / plus tard`.
-- [ ] Choisir `CodeQL default setup` **OU** workflow avancé, et attendre le code pris en charge.
-- [ ] Approuver `Dependency Review` et son seuil : `high` proposé.
-- [ ] Valider les scans périodiques et consommation de minutes Actions.
-- [ ] Autoriser explicitement la création de workflows sous `.github/workflows/`.
-
-## Accord technique / QA (à coordonner avec #20 et #22)
-- [ ] Confirmer que les workflows exécutent bien sur PR vers `main`.
-- [ ] Vérifier les noms exacts et résultats des checks **avant** de les rendre requis.
-- [ ] Définir la stratégie de revue humaine (un propriétaire qui crée sa propre PR ne peut pas constituer à lui seul une revue indépendante).
-- [ ] Tester le blocage sur un cas synthétique et sans fusion.
-- [ ] Vérifier les permissions minimales, forks et absence de secrets.
-- [ ] Vérifier la politique de dérogation documentée, auditable et limitée.
-- [ ] Conserver les liens des PR de test et runs de démonstration dans #28.
-
-## Décision
-Date : _à renseigner_
-
-Décideur : _à renseigner_
-
-Résultat : _en attente_
-
-Risques acceptés / restrictions : _à renseigner_
+- [x] Choix du propriétaire : outils gratuits compatibles dépôt privé, aucun abonnement supplémentaire.
+- [ ] Confirmer visibilité et forfait GitHub sans modifier automatiquement le dépôt.
+- [ ] Vérifier quota Actions et plafond de dépenses à zéro.
+- [ ] Approuver règles Semgrep, seuil audit high/critical, politique ESLint/Prettier et exceptions.
+- [ ] Verrouiller versions CLI, checksums et SHA des actions.
+- [ ] Intégrer avec #19 et #22, vérifier scripts et lockfile.
+- [ ] Vérifier permissions en lecture seule, annotations Reviewdog, PR de forks.
+- [ ] Approuver activation du workflow et réaliser tests synthétiques.
+- [ ] Coordonner #20 : vérifier si blocage natif disponible sur dépôt privé sans abonnement; sinon documenter et faire accepter explicitement la limitation (procédure manuelle, pas de garantie technique).
+- [ ] Conserver preuves des runs, corrections et revue humaine.
+- [ ] Clôturer #28 uniquement après validation des critères ou modification explicite des critères par le propriétaire.
