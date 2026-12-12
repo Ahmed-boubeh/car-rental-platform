@@ -1,6 +1,6 @@
 # Architecture logicielle du MVP
 
-**Statut** · Proposition soumise à revue
+**Statut** · Principes validés par le responsable du projet
 
 **Ticket** · [#11](https://github.com/Ahmed-boubeh/car-rental-platform/issues/11)
 
@@ -83,9 +83,17 @@ sequenceDiagram
 
 La vérification affichée dans le planning guide le choix. La confirmation fait un nouveau contrôle au moment de l’écriture. Le test du #12 doit vérifier que deux confirmations simultanées pour le même véhicule sur des périodes qui se chevauchent aboutissent à une seule réservation confirmée. Le test du #14 doit vérifier qu’un gérant privé d’un droit ne peut plus l’exercer lors de sa prochaine action.
 
+## Exigences de sécurité et de fiabilité du pilote
+
+- **Comptes.** Prévoir un compte nominatif par personne et une double authentification obligatoire pour le propriétaire.
+- **Droits.** L’API refuse toute opération protégée si la permission requise manque ou si le dossier relève d’une autre agence. Le propriétaire seul configure les droits des gérants. Un gérant ne peut pas étendre ses propres droits. Le retrait d’un droit s’applique dès la prochaine action protégée.
+- **Pièces client et journal.** Collecter les informations nécessaires à la location. Valider avec l’agence le besoin de conserver des copies de pièces, les personnes habilitées et la durée de conservation. Journaliser les changements de droits, les annulations, les remboursements et les retenues sur caution avec l’auteur, la date et le motif quand il est requis. Garder les copies de pièces et les secrets hors des journaux.
+- **Réservations.** PostgreSQL empêche le chevauchement de deux réservations confirmées pour un même véhicule. Une immobilisation urgente bloque les nouvelles confirmations et signale au gérant les réservations confirmées à traiter.
+- **Reprise et restauration.** Lorsqu’un client API renvoie la même opération de confirmation après une coupure, restituer le résultat de la première opération sans enregistrer une seconde réservation. Vérifier qu’une sauvegarde peut être restaurée dans un environnement de test avant le pilote.
+
 ## Décisions à examiner dans les tickets suivants
 
 - **#12 · Modèle de données.** Préciser le mécanisme qui protège la confirmation simultanée, les bornes des périodes et le traitement d’une immobilisation urgente qui recoupe une réservation existante.
-- **#13 · Contrats API.** Fixer le format des codes d’erreur et des données du planning. Définir le comportement si un utilisateur renvoie une confirmation après une coupure réseau.
+- **#13 · Contrats API.** Fixer le format des codes d’erreur et des données du planning. Définir comment reconnaître une confirmation rejouée et restituer son résultat.
 - **#14 · Sécurité.** Choisir le service de connexion, modéliser les permissions par agence et définir le circuit des pièces client avec l’agence.
 - **#19, #21 et #22 · Socle, environnements et CI.** Fixer les versions et la configuration des environnements. Valider l’hébergement, les migrations, les sauvegardes et l’exercice de restauration avant la mise en service.
