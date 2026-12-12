@@ -19,15 +19,24 @@ Car Rental Platform vise les agences de location marocaines sur iOS, Android et 
 
 Le Product Owner valide les décisions produit et les choix d’architecture importants, puis autorise chaque fusion dans `main`. Le coordinateur tient le backlog, prépare l’architecture et les spécifications, choisit les agents utiles et consolide leur travail. Les agents disposent de profils dans `.codex/agents/`.
 
-| Profil Codex | Responsabilité |
-|---|---|
-| `backend` | NestJS, API, PostgreSQL et migrations |
-| `mobile` | React Native, Expo, iOS et Android |
-| `frontend_web` | Next.js et parcours sur ordinateur |
-| `qa_automation` | Tests automatisés et vérification des critères d’acceptation |
-| `devops_securite` | Docker, CI/CD et contrôles de sécurité défensifs |
-| `code_reviewer` | Revue indépendante en lecture seule |
+Les effectifs s’appliquent à chaque catégorie concernée par le ticket ou la PR. Le coordinateur lance des agents distincts en réutilisant les profils existants. Il peut organiser les revues par vagues selon les places disponibles dans la session.
+
+| Profil Codex | Effectif | Répartition |
+|---|---:|---|
+| `backend` | 3 | Un auteur NestJS, API ou PostgreSQL, un relecteur code et comportement, un relecteur données et contrats |
+| `mobile` | 2 | Un auteur React Native ou Expo, un relecteur iOS, Android et parcours |
+| `frontend_web` | 2 | Un auteur Next.js, un relecteur interfaces, clavier et parcours sur ordinateur |
+| `qa_automation` | 2 | Un auteur des scénarios et tests, un second agent qui vérifie la couverture et reproduit les vérifications importantes |
+| `devops_securite` | 2 | Un auteur infrastructure ou CI/CD, un relecteur permissions, secrets et sécurité défensive |
+| `code_reviewer` | 2 | Deux relecteurs indépendants en lecture seule, l’un centré sur la conformité au ticket et l’autre sur les régressions et risques transverses |
 
 Le coordinateur précise à chaque agent le ticket, les fichiers concernés, les critères d’acceptation et le résultat attendu. Les agents qui modifient des fichiers travaillent sur des périmètres sans chevauchement. Pour plusieurs tickets en parallèle, utiliser une branche et un espace de travail isolés par ticket. Attendre les dépendances réelles avant d’intégrer les travaux.
 
-Le coordinateur relie la branche et la PR au ticket GitHub, tient son statut et son sprint à jour dans le Project et reçoit les résultats de QA et de revue avant de proposer la fusion au Product Owner. Le [ticket #28](https://github.com/Ahmed-boubeh/car-rental-platform/issues/28) suit les contrôles qui seront déclenchés automatiquement sur GitHub.
+### Revue croisée
+
+1. Fixer la version à relire en indiquant le commit de la PR ou du livrable. L’auteur fournit le lien du ticket, les décisions prises et les tests déjà exécutés.
+2. Les relecteurs sont distincts de l’auteur et restent en lecture seule pendant la revue. Chacun examine la version indépendamment et relève les problèmes avec le fichier, l’impact et une preuve ou un test à faire. L’auteur et les relecteurs échangent ensuite leurs constats et confrontent les solutions. Les deux agents Code Reviewer échangent leurs avis après leur revue indépendante.
+3. L’auteur traite les constats bloquants et les relecteurs vérifient les corrections sur le nouveau commit. Si un désaccord important persiste, le coordinateur expose les options, les risques et le point à arbitrer au Product Owner.
+4. Le coordinateur consigne dans la PR le commit relu, les catégories et agents mobilisés, les vérifications effectuées et l’avis de revue. Une revue avec des agents disponibles en nombre insuffisant reste à compléter. Seul le Product Owner autorise la fusion.
+
+Le coordinateur relie la branche et la PR au ticket GitHub et tient son statut et son sprint à jour dans le Project. Le coordinateur lance cette revue dans Codex et consigne l’avis dans la PR. Le [ticket #28](https://github.com/Ahmed-boubeh/car-rental-platform/issues/28) suit les contrôles déclenchés automatiquement sur GitHub.
