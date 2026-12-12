@@ -4,6 +4,10 @@ Ticket [#6](https://github.com/Ahmed-boubeh/car-rental-platform/issues/6) · 12 
 
 Pour une agence marocaine de dix voitures, deux offres constituent des points de comparaison concrets. RentIQ affiche 150 MAD pour un mois. MyLocaFleet affiche 2 990 MAD pour un an au palier correspondant. Les contrats numériques figurent déjà dans les deux offres. La question à examiner avec les agences est de savoir où elles perdent encore du temps entre la réservation, la remise des clés et le règlement final. [RentIQ](https://cars.rentiq.ma/) · [MyLocaFleet](https://mylocafleet.com/)
 
+## Périmètre des réservations au lancement
+
+Pour le lancement au Maroc, l’agent saisit les demandes reçues par téléphone ou au comptoir, vérifie les disponibilités et confirme la réservation au client. La réservation en ligne en libre-service par le client est reportée après le MVP, sans date prévue. Cette décision de périmètre s’applique aux besoins fonctionnels (#8) et à la définition du MVP (#9).
+
 ## Matrice concurrentielle
 
 L’échantillon comprend deux offres destinées au Maroc, un spécialiste automobile international et un logiciel international de location généraliste. Les montants reprennent les devises et périodes des éditeurs. Les fonctions sont déclaratives. La fiscalité, les frais de paiement et la qualité d’exécution restent à vérifier avant toute comparaison de coût complet.
@@ -11,7 +15,7 @@ L’échantillon comprend deux offres destinées au Maroc, un spécialiste autom
 | Marché et offre | Tarif public | Parcours et fonctions annoncés | Point à vérifier en démonstration | Source éditeur |
 |---|---|---|---|---|
 | Maroc · RentIQ | 150 MAD/mois par tranche entamée de 10 véhicules, utilisateurs illimités | Contrat PDF prérempli, caution, deuxième conducteur, lecture automatique des documents et signature à distance | Comment l’agent corrige-t-il une pièce mal lue avant la signature ? | [Offre et exemples de prix](https://cars.rentiq.ma/) |
-| Maroc · MyLocaFleet | Starter à 1 990 MAD/an pour 1 à 7 voitures. Pro à 2 990 MAD/an pour 8 à 20 | Disponibilités, réservations, contrats français/arabe/anglais, suivi des paiements, maintenance et site de réservation | Une prolongation au comptoir signale-t-elle un conflit avec une réservation en ligne ? | [Fonctions par forfait](https://mylocafleet.com/) |
+| Maroc · MyLocaFleet | Starter à 1 990 MAD/an pour 1 à 7 voitures. Pro à 2 990 MAD/an pour 8 à 20 | Disponibilités, réservations, contrats français/arabe/anglais, suivi des paiements, maintenance et site de réservation | Une prolongation au comptoir signale-t-elle un conflit avec la prochaine réservation du véhicule ? | [Fonctions par forfait](https://mylocafleet.com/) |
 | International · Renthub Software | Licence à 45 EUR/mois, plus 1 à 4 EUR par véhicule selon la flotte et les options | Planning, contrats et gestion de flotte. Prise en charge assistée et signature numérique proposées en modules | Quels modules et quel devis pour un état des lieux signé au départ et au retour ? | [Tarifs](https://www.renthubsoftware.com/en/car-rental-software-and-cloud-management/cloud-software-pricing-car-rental-management/) · [Modules](https://www.renthubsoftware.com/en/management-software-cloud-cloud-carrental/) |
 | International · Booqable | Start à 35 USD/mois en mensuel ou 29 USD/mois en paiement annuel | Réservation en ligne, disponibilité, devis, contrats et factures. Le point de vente mobile figure en option | Comment rattacher kilométrage et dommages à un véhicule précis au retour ? | [Grille et options](https://booqable.com/pricing/) |
 
