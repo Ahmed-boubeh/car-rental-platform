@@ -1,0 +1,34 @@
+# TICKET #28 — MODELE INACTIF / ALTERNATIVE AU DEFAULT SETUP
+# N'activer qu'après approbation et présence de code JS/TS.
+# Copier vers .github/workflows/codeql.yml après validation.
+# Si CodeQL default setup est déjà actif, ne pas activer ce modèle en parallèle.
+name: CodeQL Security Analysis
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 5 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  codeql-analysis:
+    name: codeql-analysis
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: javascript-typescript
+          queries: security-extended
+      - name: Analyze
+        uses: github/codeql-action/analyze@v4
